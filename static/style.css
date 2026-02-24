@@ -1,0 +1,119 @@
+/* =========================
+   GLOBAL
+========================= */
+
+body {
+    background: #f4f6f9;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 240px;
+    min-height: 100vh;
+    background: #111827;
+    color: white;
+}
+
+.logo {
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.sidebar .nav-link {
+    color: #cbd5e1;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.sidebar .nav-link:hover {
+    color: white;
+    padding-left: 10px;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn-primary {
+    background: linear-gradient(90deg, #6366f1, #4f46e5);
+    border: none;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+}
+
+.btn-success {
+    background: linear-gradient(90deg, #10b981, #059669);
+    border: none;
+}
+
+/* =========================
+   FORM INPUTS
+========================= */
+
+.form-control, .form-select {
+    border-radius: 10px;
+    padding: 10px;
+}
+
+/* =========================
+   PROGRESS BARS
+========================= */
+
+.progress {
+    height: 28px;
+    border-radius: 20px;
+    background-color: #e5e7eb;
+}
+
+.progress-bar {
+    font-weight: 500;
+    transition: width 1s ease-in-out;
+}
+
+/* =========================
+   BADGES
+========================= */
+
+.badge-score-high {
+    background: #10b981;
+}
+
+.badge-score-medium {
+    background: #f59e0b;
+}
+
+.badge-score-low {
+    background: #ef4444;
+}

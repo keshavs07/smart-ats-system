@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="mb-4 text-center">Resume Evaluation</h3>
+
+            <a href="/add_job" class="btn btn-success mb-3">
+                ➕ Add New Job Role
+            </a>
+
+            <form action="/match" method="post" enctype="multipart/form-data">
+
+                <div class="mb-3">
+                    <label class="form-label">Select Job Role</label>
+                    <select name="job_id" class="form-select" required>
+                        {% for job in jobs %}
+                        <option value="{{ job[0] }}">{{ job[1] }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Resume (PDF)</label>
+                    <input type="file" name="resume" class="form-control" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Evaluate Resume
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

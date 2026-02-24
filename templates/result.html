@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+
+    <!-- LEFT SECTION -->
+    <div class="col-lg-8">
+
+        <!-- MAIN SCORE CARD -->
+        <div class="card p-4 mb-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h4 class="mb-0">Position: {{ title }}</h4>
+
+                {% if final_score >= 75 %}
+                    <span class="badge bg-success fs-6 p-2">Strong Match</span>
+                {% elif final_score >= 50 %}
+                    <span class="badge bg-warning text-dark fs-6 p-2">Moderate Match</span>
+                {% else %}
+                    <span class="badge bg-danger fs-6 p-2">Weak Match</span>
+                {% endif %}
+            </div>
+
+            <h2 class="fw-bold mb-3">{{ final_score }}%</h2>
+
+            <div class="progress mb-4">
+                <div class="progress-bar bg-primary progress-animate"
+                     data-width="{{ final_score }}%">
+                </div>
+            </div>
+
+            <div class="row text-center">
+
+                <div class="col-md-6">
+                    <div class="card p-3 shadow-sm">
+                        <h6 class="text-muted">Semantic Similarity</h6>
+                        <h4>{{ similarity }}%</h4>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card p-3 shadow-sm">
+                        <h6 class="text-muted">Skill Match Score</h6>
+                        <h4>{{ skill_score }}%</h4>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- SKILLS BREAKDOWN -->
+        <div class="card p-4 mb-4">
+
+            <h5 class="mb-3">Matched Required Skills</h5>
+
+            {% if matched_required %}
+                <div class="mb-4">
+                    {% for skill in matched_required %}
+                        <span class="badge bg-success me-2 mb-2 p-2">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No required skills matched.</p>
+            {% endif %}
+
+            <h5 class="mt-4 mb-3">Matched Preferred Skills</h5>
+
+            {% if matched_preferred %}
+                <div>
+                    {% for skill in matched_preferred %}
+                        <span class="badge bg-info text-dark me-2 mb-2 p-2">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">No preferred skills matched.</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDEBAR SUMMARY -->
+    <div class="col-lg-4">
+
+        <div class="card p-4 mb-4">
+            <h5>Evaluation Summary</h5>
+            <hr>
+
+            <p><strong>Total Score:</strong> {{ final_score }}%</p>
+            <p><strong>Similarity:</strong> {{ similarity }}%</p>
+            <p><strong>Skill Match:</strong> {{ skill_score }}%</p>
+
+            <hr>
+
+            <p class="text-muted small">
+                This score is calculated using semantic similarity
+                (60%) and skill-based matching (40%).
+            </p>
+        </div>
+
+        <div class="card p-4">
+            <h6>Recommendation</h6>
+            <hr>
+
+            {% if final_score >= 75 %}
+                <p class="text-success">✔ Highly Recommended for Interview</p>
+            {% elif final_score >= 50 %}
+                <p class="text-warning">⚠ Consider Further Screening</p>
+            {% else %}
+                <p class="text-danger">✖ Not Recommended</p>
+            {% endif %}
+
+            <a href="/" class="btn btn-primary w-100 mt-3">
+                Evaluate Another Resume
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ANIMATION SCRIPT -->
+<script>
+$(document).ready(function(){
+
+    $('.progress-animate').each(function(){
+        let width = $(this).data("width");
+        $(this).css("width", "0%");
+        $(this).animate({ width: width }, 1000);
+        $(this).text(width);
+    });
+
+});
+</script>
+
+{% endblock %}

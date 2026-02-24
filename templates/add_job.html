@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h3 class="mb-4 text-center">Add New Job Role</h3>
+
+            <form method="post">
+
+                <div class="mb-3">
+                    <label class="form-label">Job Title</label>
+                    <input type="text" name="title" class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Required Skills (comma separated)</label>
+                    <textarea name="required" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Preferred Skills (comma separated)</label>
+                    <textarea name="preferred" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    Add Job Role
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
